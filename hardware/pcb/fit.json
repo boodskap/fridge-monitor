@@ -1,0 +1,12 @@
+{
+ "case": "../fridge_monitor.step",
+ "z": 4.5,
+ "ignore": [
+  "Circuit board",
+  "Sockets on the board",
+  "Buzzer",
+  "XIAO nRF52840",
+  "LoRa board",
+  "solid"
+ ]
+}

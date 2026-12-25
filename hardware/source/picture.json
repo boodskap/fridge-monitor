@@ -1,5 +1,5 @@
 {
- "note": "Built from hardware/source with the probe stands moved: shelf_1 at [-15 mm, 30 mm, -96 mm] and shelf_2 at [30 mm, 30 mm, -96 mm], both with x: [0, 1, 0]",
+ "note": "Built from hardware/source with the probe stands moved: shelf_1 at [0, 15 mm, -96 mm] and shelf_2 at [60 mm, 15 mm, -96 mm]",
  "model": "model.json",
  "out": "docs/images",
  "looks": {
@@ -7,50 +7,46 @@
   "cover": "blue",
   "cell": "lipo",
   "charger": "board",
-  "radio": "xiao_radio",
+  "pcb": "pcb",
+  "plugs": "connector",
+  "xiao": "pcb_black",
   "buzzer": "black",
+  "lora": "pcb_black",
   "stand_*": "teal",
   "probe_*": "steel"
  },
  "cutaway": {
   "hide": [
    "stand_2",
-   "probe_2"
+   "probe_2",
+   "lid"
   ],
   "cut": [
    "case",
-   "lid",
    "pack",
-   "cover",
-   "roof",
-   "foam",
-   "roof_front",
-   "liner",
-   "seal",
-   "shelf",
-   "door_*"
+   "cover"
   ],
   "plane": {
-   "axis": "x",
-   "at": -15,
-   "remove": "-"
+   "axis": "z",
+   "at": 15.5,
+   "remove": "+"
   },
   "view": [
+   -0.12,
    -1,
-   0.12,
-   0.3
+   1.02
   ],
   "scene": [
    {
     "name": "roof",
     "box": [
-     120,
-     150,
+     137,
+     109,
      3
     ],
     "at": [
-     0.0,
-     25.0,
+     6.5,
+     40.5,
      -1.5
     ],
     "look": "fridge",
@@ -59,13 +55,13 @@
    {
     "name": "foam",
     "box": [
-     120,
-     147,
+     134,
+     109,
      30
     ],
     "at": [
-     0.0,
-     23.5,
+     8.0,
+     40.5,
      -18.0
     ],
     "look": "cream",
@@ -74,14 +70,14 @@
    {
     "name": "roof_front",
     "box": [
-     120,
      3,
-     30
+     109,
+     33
     ],
     "at": [
-     0.0,
-     98.5,
-     -18.0
+     -60.5,
+     40.5,
+     -19.5
     ],
     "look": "fridge",
     "round": 0
@@ -89,28 +85,88 @@
    {
     "name": "liner",
     "box": [
-     120,
-     150,
+     134,
+     109,
      3
     ],
     "at": [
-     0.0,
-     25.0,
+     8.0,
+     40.5,
      -34.5
+    ],
+    "look": "fridge",
+    "round": 0
+   },
+   {
+    "name": "door_skin",
+    "box": [
+     3,
+     109,
+     122
+    ],
+    "at": [
+     -96.5,
+     40.5,
+     -61.0
     ],
     "look": "fridge",
     "round": 0.5
    },
    {
+    "name": "door_liner",
+    "box": [
+     3,
+     109,
+     122
+    ],
+    "at": [
+     -70.5,
+     40.5,
+     -61.0
+    ],
+    "look": "fridge",
+    "round": 0.5
+   },
+   {
+    "name": "door_top",
+    "box": [
+     23,
+     109,
+     3
+    ],
+    "at": [
+     -83.5,
+     40.5,
+     -1.5
+    ],
+    "look": "fridge",
+    "round": 0
+   },
+   {
+    "name": "door_foam",
+    "box": [
+     23,
+     109,
+     119
+    ],
+    "at": [
+     -83.5,
+     40.5,
+     -62.5
+    ],
+    "look": "cream",
+    "round": 0
+   },
+   {
     "name": "seal",
     "box": [
-     120,
      7,
+     109,
      14
     ],
     "at": [
-     0.0,
-     103.5,
+     -65.5,
+     40.5,
      -21.0
     ],
     "look": "rubber",
@@ -119,13 +175,13 @@
    {
     "name": "shelf",
     "box": [
-     120,
-     142,
+     129,
+     109,
      4
     ],
     "at": [
-     0.0,
-     21.0,
+     10.5,
+     40.5,
      -98.0
     ],
     "look": "#a9cbd6",
@@ -135,13 +191,13 @@
     "name": "cable_1",
     "cylinder": [
      2,
-     33
+     12
     ],
-    "axis": "y",
+    "axis": "x",
     "at": [
-     -15,
-     87.5,
-     9
+     -47,
+     50.6,
+     10
     ],
     "look": "black"
    },
@@ -149,13 +205,13 @@
     "name": "cable_2",
     "cylinder": [
      2,
-     96
+     69
     ],
-    "axis": "z",
+    "axis": "y",
     "at": [
-     -15,
-     103.5,
-     -37
+     -53,
+     17.8,
+     10
     ],
     "look": "black"
    },
@@ -163,12 +219,54 @@
     "name": "cable_3",
     "cylinder": [
      2,
-     49
+     16
+    ],
+    "axis": "x",
+    "at": [
+     -59,
+     -15,
+     10
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_4",
+    "cylinder": [
+     2,
+     98
+    ],
+    "axis": "z",
+    "at": [
+     -65.5,
+     -15,
+     -37
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_5",
+    "cylinder": [
+     2,
+     43
+    ],
+    "axis": "x",
+    "at": [
+     -45,
+     -15,
+     -83
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_6",
+    "cylinder": [
+     2,
+     32
     ],
     "axis": "y",
     "at": [
-     -15,
-     80,
+     -25,
+     0,
      -83
     ],
     "look": "black"
@@ -176,13 +274,13 @@
    {
     "name": "contact",
     "box": [
-     29,
      12,
+     28,
      8
     ],
     "at": [
-     11.5,
-     90.0,
+     -54.0,
+     76.0,
      4.0
     ],
     "look": "grey",
@@ -191,96 +289,30 @@
    {
     "name": "magnet",
     "box": [
-     29,
      12,
+     28,
      8
     ],
     "at": [
-     11.5,
-     115.0,
+     -77.0,
+     76.0,
      4.0
     ],
     "look": "grey",
     "round": 1
-   },
-   {
-    "name": "contact_wire",
-    "cylinder": [
-     1.5,
-     14
-    ],
-    "axis": "y",
-    "at": [
-     -5,
-     79,
-     9
-    ],
-    "look": "black"
-   },
-   {
-    "name": "door_skin",
-    "box": [
-     120,
-     3,
-     120
-    ],
-    "at": [
-     0.0,
-     134.5,
-     -60.0
-    ],
-    "look": "fridge",
-    "round": 0.5
-   },
-   {
-    "name": "door_liner",
-    "box": [
-     120,
-     3,
-     120
-    ],
-    "at": [
-     0.0,
-     108.5,
-     -60.0
-    ],
-    "look": "fridge",
-    "round": 0.5
-   },
-   {
-    "name": "door_top",
-    "box": [
-     120,
-     23,
-     3
-    ],
-    "at": [
-     0.0,
-     121.5,
-     -1.5
-    ],
-    "look": "fridge",
-    "round": 0
-   },
-   {
-    "name": "door_foam",
-    "box": [
-     120,
-     23,
-     117
-    ],
-    "at": [
-     0.0,
-     121.5,
-     -61.5
-    ],
-    "look": "cream",
-    "round": 0
    }
   ],
   "labels": {
-   "radio": [
-    "XIAO + LoRa radio",
+   "pcb": [
+    "Circuit board",
+    "joins all the parts"
+   ],
+   "xiao": [
+    "XIAO nRF52840",
+    "runs the program"
+   ],
+   "lora": [
+    "LoRa board",
     "sends the readings"
    ],
    "buzzer": [
@@ -289,11 +321,15 @@
    ],
    "cell": [
     "LiPo battery",
-    "inside the pack"
+    "in the snap-out pack"
    ],
    "charger": [
     "USB-C charger",
     "inside the pack"
+   ],
+   "case": [
+    "Printed case",
+    "shown cut open"
    ],
    "contact": [
     "Door contact",
@@ -314,19 +350,6 @@
    "roof": [
     "Fridge",
     "shown shortened"
-   ],
-   "shelf": [
-    "Shelf",
-    "away from wall and fan"
-   ],
-   "lid": [
-    "Printed case",
-    "outside the fridge",
-    "l"
-   ],
-   "pack": [
-    "Battery pack",
-    "snaps out to charge"
    ]
   }
  },
@@ -338,17 +361,39 @@
    ],
    [
     "charger",
-    "cell",
-    "radio",
-    "buzzer"
+    "cell"
    ],
    "cover",
+   [
+    "plugs",
+    "buzzer",
+    "xiao",
+    "lora"
+   ],
+   "pcb",
    "case",
    [
     "probe_*",
     "stand_*"
    ]
   ],
+  "shift": {
+   "charger": [
+    -4,
+    0,
+    0
+   ],
+   "stand_*": [
+    -30,
+    0,
+    0
+   ],
+   "probe_*": [
+    -30,
+    0,
+    0
+   ]
+  },
   "labels": {
    "pack": [
     "Battery pack",
@@ -360,20 +405,31 @@
    ],
    "charger": [
     "Charger board",
-    "TP4056, USB-C"
+    "TP4056, USB-C",
+    "l"
    ],
    "cell": [
     "LiPo battery",
     "103450, 1800 mAh",
     "r"
    ],
-   "radio": [
-    "XIAO nRF52840 + LoRa",
-    "Wio-SX1262, 865 MHz"
+   "xiao": [
+    "XIAO nRF52840",
+    "Seeed, from the kit"
+   ],
+   "lora": [
+    "LoRa board",
+    "Wio-SX1262, 865 MHz",
+    "r"
    ],
    "buzzer": [
-    "Buzzer board",
-    "3.3 to 5 V, active"
+    "Buzzer",
+    "3 V, active",
+    "l"
+   ],
+   "pcb": [
+    "Circuit board",
+    "65 × 29 mm"
    ],
    "cover": [
     "Pack cover",
@@ -390,24 +446,13 @@
    "stand_1": [
     "Probe stands",
     "printed"
+   ],
+   "plugs": [
+    "Sockets",
+    "probes, door, battery",
+    "l"
    ]
   },
-  "shift": {
-   "radio": [
-    0,
-    22,
-    0
-   ],
-   "buzzer": [
-    0,
-    22,
-    0
-   ],
-   "charger": [
-    -4,
-    0,
-    0
-   ]
-  }
+  "gap": 5
  }
 }

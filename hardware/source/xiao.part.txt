@@ -1,0 +1,26 @@
+partdown 3
+part "XIAO nRF52840" {
+  bought
+  designation "Seeed XIAO nRF52840, from the kit with the LoRa board"
+  mass 4 g
+  color "#23282d"
+  // Simplified, in the case's own x, y and z. The exact board is in hardware/pcb of the repository.
+  sketch pins_plan on xy(6.1 mm) {
+    pins_1 = rect(2.5 mm, 17.7 mm, center: [-3.15 mm, 56.95 mm])
+    pins_2 = rect(2.5 mm, 17.7 mm, center: [12.15 mm, 56.95 mm])
+  }
+  pins = extrude(pins_plan, 2.5 mm)
+  sketch board_plan on xy(8.6 mm) {
+    board_1 = rect(17.8 mm, 21 mm, center: [4.5 mm, 57 mm], corner: 1.5 mm)
+  }
+  board = extrude(board_plan, 1.2 mm)
+  sketch shield_plan on xy(9.8 mm) {
+    shield_1 = rect(12.2 mm, 10.4 mm, center: [4.5 mm, 55.6 mm])
+  }
+  shield = extrude(shield_plan, 1.6 mm)
+  sketch usb_plan on xy(9.8 mm) {
+    usb_1 = rect(9 mm, 7.3 mm, center: [4.5 mm, 65.15 mm])
+  }
+  usb = extrude(usb_plan, 3.2 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

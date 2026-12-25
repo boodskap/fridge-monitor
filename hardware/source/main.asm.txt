@@ -6,7 +6,10 @@ assembly "Fridge and freezer monitor" {
   use cover = part("cover.part")
   use cell = part("cell.part")
   use charger = part("charger.part")
-  use radio = part("radio.part")
+  use pcb = part("pcb.part")
+  use plugs = part("plugs.part")
+  use xiao = part("xiao.part")
+  use lora = part("lora.part")
   use buzzer = part("buzzer.part")
   use stand_1 = part("holder.part")
   use stand_2 = part("holder.part")
@@ -19,14 +22,15 @@ assembly "Fridge and freezer monitor" {
   frame hinge_case = place(origin: [-39 mm + slide * cos(lift), 0, 8 mm + slide * sin(lift)], z: [sin(0 deg - lift), 0, cos(lift)], x: [cos(lift), 0, sin(lift)])
   joint pack_in = fixed(hinge_case, pack.hinge, same_way: true)
   joint cover_on = fixed(pack.home, cover.home, same_way: true)
-  frame radio_at = place(origin: [20 mm, 56.2 mm, 2.2 mm], z: [0, 0, 1])
-  joint radio_in = fixed(radio_at, radio.foot)
   joint cell_in = fixed(pack.cell_seat, cell.foot)
   joint charger_in = fixed(pack.board_seat, charger.foot)
 
-  // The buzzer board lies under the slots in the lid
-  frame buzzer_at = place(origin: [-12 mm, 51.5 mm, 2.2 mm], z: [0, 0, 1], x: [0, 1, 0])
-  joint buzzer_in = fixed(buzzer_at, buzzer.foot)
+  // The circuit board lies on the three posts, with its buzzer under the slots in the lid
+  joint pcb_in = fixed(case.home, pcb.home, same_way: true)
+  joint plugs_in = fixed(case.home, plugs.home, same_way: true)
+  joint buzzer_in = fixed(case.home, buzzer.home, same_way: true)
+  joint xiao_in = fixed(case.home, xiao.home, same_way: true)
+  joint lora_in = fixed(case.home, lora.home, same_way: true)
 
   // The two probe stands go inside the cabinet; here they stand in front, for show
   frame shelf_1 = place(origin: [-28 mm, -28 mm, 0], z: [0, 0, 1])

@@ -1,0 +1,19 @@
+partdown 3
+part "Sockets on the board" {
+  bought
+  designation "JST XH sockets for probes and door, JST PH for the battery, with their plugs"
+  mass 4 g
+  color "#ece8dc"
+  // Simplified, in the case's own x, y and z. The exact board is in hardware/pcb of the repository.
+  sketch xh_plan on xy(6.1 mm) {
+    xh_1 = rect(10 mm, 5.8 mm, center: [-26.9 mm, 65.8 mm])
+    xh_2 = rect(10 mm, 5.8 mm, center: [-15.9 mm, 65.8 mm])
+    xh_3 = rect(7.5 mm, 5.8 mm, center: [-27.15 mm, 55.1 mm])
+  }
+  xh = extrude(xh_plan, 7 mm)
+  sketch ph_plan on xy(6.1 mm) {
+    ph_1 = rect(5.9 mm, 4.6 mm, center: [-28.15 mm, 47.5 mm])
+  }
+  ph = extrude(ph_plan, 6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

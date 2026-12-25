@@ -6,7 +6,7 @@ A battery monitor for a home fridge and freezer that you can print and build you
 |---|---|
 | ![The monitor closed, next to two probe stands](docs/images/closed.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 84 × 75 × 24 mm. The probe cables, which leave the far side, are not drawn.
+The case is 84 × 75 × 24 mm. The probe cables, which leave at the left end, are not drawn.
 
 > [!IMPORTANT]
 > This is a first prototype. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
@@ -39,7 +39,7 @@ flowchart LR
 
 ![Exploded view of the monitor with every printed part and board named](docs/images/exploded.png)
 
-The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the magnetic contacts, screws and most wires are not drawn. The case can also go on the fridge's side.
+The pictures are drawn from the 3D model and show the version with the [circuit board](#circuit-board). You can also [wire it by hand](#wiring). Small details on the bought boards are simplified, and the magnetic contacts, screws and most wires are not drawn. The case can also go on the fridge's side.
 
 ## When it warns
 
@@ -61,7 +61,7 @@ The probes measure the air, which warms faster than the food. The 30 minutes kee
 
 ## Parts and cost
 
-About **₹2,500** for one monitor with two probes, before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹2,500** for one monitor with two probes, before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors. The list is for the hand-wired version. The [circuit board](#circuit-board) and its small parts come on top, and we have no price for them yet.
 
 | Part | About ₹ |
 |---|---|
@@ -75,6 +75,7 @@ About **₹2,500** for one monitor with two probes, before delivery. Prices were
 | Resistors 4.7 kΩ and 1 kΩ | 5 (est.) |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
 | About 70 g of PETG or ASA filament | 80 (est.) |
+| Three M2 × 5 mm screws, only with the circuit board | 10 (est.) |
 | Wire, heat-shrink tube, foam and mounting tape, small cable ties, epoxy | 170 (est.) |
 
 ## Printing
@@ -82,7 +83,7 @@ About **₹2,500** for one monitor with two probes, before delivery. Prices were
 > [!TIP]
 > Measure the spring contacts, the charger board and the battery cell before you print. Their sellers do not state every size. If yours differ, change `contact_l` and `contact_w` in [`case.part.txt`](hardware/source/case.part.txt) and `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt). The pack is made for a cell of 50 × 34 × 10 mm and leaves about 2 mm above it, because these cells vary and swell a little with age. Do not press in a larger one.
 
-Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the files already lie the right way up. PLA is not a good choice, because the charger gets warm and the latch bends often.
+Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the files already lie the right way up. PLA is not a good choice, because the charger gets warm and the latch bends often. Print one battery pack first and try its latch, because its strength and release were only calculated.
 
 | File in [`hardware/stl`](hardware/stl) | Copies |
 |---|---|
@@ -117,6 +118,39 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 
 The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them. The door contact has to be closed while its magnet is near. Sellers call this type normally closed (NC) or normally open (NO), so check yours with a meter.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**Differences from the hand wiring.** The buzzer sits on the board, so you don't need the bought buzzer board. A transistor protects the XIAO against a reversed battery. The XIAO and the LoRa board lie side by side, and D0 isn't joined to the LoRa board, so **the D0 pin stays whole**.
+
+**Ordering.** Everything is in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the Gerber files, parts list, placement file, schematic and assembly drawing. Order 2 layers, 1.6 mm, with a lead-free finish. The shop's part numbers are left empty, because we could not check them. Look at the maker's preview for each part's direction. Measure your radio kit first: the height of its sockets and pins is our estimate. Also compare the pins of your buzzer and of the SS8550 transistor with the parts list.
+
+| Socket | What plugs in |
+|---|---|
+| J1, JST PH, 2 pins | The lead from the case's battery contacts. The board shows + and − |
+| J2 and J3, JST XH, 3 pins | Probes: 3V red, D yellow, G black. One probe can go in either |
+| J4, JST XH, 2 pins | Door contact, either way round. Its 1 kΩ resistor is on the board |
+
+**Putting it together.** These steps replace steps 3 and 4 [below](#putting-it-together).
+
+1. Solder the small parts, or have the board maker do it. Then solder the sockets and the buzzer.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through the two inner holes, plus to plus. Check that they touch nothing else, solder the 14 pins and the two wires, and cut them short.
+3. Solder two 1 × 7 pin rows for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Before any power, check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB only and load the program. Then take USB off.
+6. Screw the board onto the three posts in the case with **M2 × 5 mm screws**. Longer ones can come through the floor. Plug in the probes and the door contact, and screw on the lid at the end.
+7. Check plus and minus of the battery lead with a meter, and only then plug it into J1.
+
+The next step toward a product is one board with its own certified radio module.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -135,17 +169,19 @@ It should beep once when it starts. If it beeps all the time instead, your buzze
 
 First load the firmware and try everything on the table.
 
-![Inside of the case: buzzer on the left, radio on the right, cable holes in the far wall](docs/images/inside.png)
+![Inside of the case with the circuit board: cable holes in the left end wall, then sockets, buzzer, XIAO and LoRa board](docs/images/inside.png)
+
+The steps are for hand wiring. With the [circuit board](#circuit-board), its own steps replace steps 3 and 4.
 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
-2. Bring the cables in through the three holes. Put a cable tie round each one just inside the wall, so that it cannot be pulled out.
-3. Stick in the buzzer board with foam tape, facing up toward the slots in the lid.
+2. Bring the cables in through the three holes in the end wall. Put a cable tie round each one just inside the wall, so that it cannot be pulled out.
+3. Lay the buzzer board across the two posts near the cable holes, with foam tape under it, facing up toward the slots in the lid.
 4. Cut the D0 pin and check it as described under [Wiring](#wiring). Solder everything as in the wiring diagram, insulate every joint, and stick in the radio. Keep the antenna flat along a side wall, away from the fridge's steel. Screw on the lid.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself. Hold the cell with one strip of thin foam tape, so that it has room to swell a little.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 7. Put the pack's two tabs into the slots, and press the other end down until it clicks. The monitor beeps once.
 8. Slide the probes into their stands and put them on a middle shelf, away from the walls and the fan. Cable ties hold a stand on a wire shelf.
-9. Stick the case to the top or the side of the fridge with strong mounting tape, away from hot parts. The door contact goes on the cabinet and its magnet on the door, less than 15 mm apart when closed.
+9. Stick the case to the top or the side of the fridge with strong mounting tape across its whole underside, away from hot parts. On a wall or a cupboard beside it, use all four screw holes: two 4 mm pan head screws behind the pack, and two 3.5 mm countersunk screws at the ends of the electronics bay, put in before the electronics. With only the two behind the pack, a pull at the lid can crack the floor. The door contact goes on the cabinet and its magnet on the door, less than 15 mm apart when closed.
 
 ## Setting it up
 
@@ -228,10 +264,10 @@ The monitor does not watch anything while the pack is out. A second pack avoids 
 |---|---|
 | [`firmware/fridge_monitor`](firmware/fridge_monitor) | The program. `fridge_monitor.ino` and `fridge_logic.h` are about fridges. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model in `source`, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
 ## License
 
-[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib) and [OneWire](https://github.com/PaulStoffregen/OneWire), which have MIT-style licenses too.
+[MIT](LICENSE). The 3D models of the board's standard parts come from KiCad's library (CC BY-SA 4.0 with an exception for designs). The program uses [RadioLib](https://github.com/jgromes/RadioLib) and [OneWire](https://github.com/PaulStoffregen/OneWire), which have MIT-style licenses too.
