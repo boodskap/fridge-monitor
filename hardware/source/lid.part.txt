@@ -8,7 +8,7 @@ part "Lid" {
   let room = case.room
   let width = room + 2.6 mm
   // Covers the electronics bay, level with the pack's face
-  sketch plan on xy(20.4 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
   plate = extrude(plan, 2 mm)
   far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
   soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)

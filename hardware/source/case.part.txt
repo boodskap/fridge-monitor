@@ -9,9 +9,9 @@ part "Case" {
   // rough: contact sizes come from a seller's page. Measure yours and set them here and in the pack's cover.
   param contact_l = 15.4 mm in 6..22 mm "Contact block length"
   param contact_w = 4.6 mm in 3..8 mm "Contact block width"
-  // The pack lies in x -39..39, y 0.4..38.8, z 8..22.4. Everything here is drawn around it.
+  // The pack lies in x -39..39, y 0.4..38.8, z 8..23.6. Everything here is drawn around it.
   let wall = 2 mm
-  let height = 22.4 mm
+  let height = 23.6 mm
   let half_x = 41.4 mm
   let far_y = 41.2 mm + room + wall
   let mid_y = (far_y - wall) / 2
@@ -73,7 +73,7 @@ part "Case" {
   // Posts for the lid's screws
   let posts = [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]]
   sketch posts_plan on electronics_bay.floor { posts = repeat(rect(6.6 mm, 6.6 mm), at: posts) }
-  lid_posts = extrude(posts_plan, 18.4 mm)
+  lid_posts = extrude(posts_plan, 19.6 mm)
   lid_pilots = hole(lid_posts.top, at: posts, d: 2.1 mm, depth: 9 mm)
 
   // Ways in for the two probe cables and the door contact

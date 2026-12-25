@@ -6,7 +6,7 @@ A battery monitor for a home fridge and freezer that you can print and build you
 |---|---|
 | ![The monitor closed, next to two probe stands](docs/images/closed.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 83 × 75 × 22 mm. The probe cables, which leave the far side, are not drawn.
+The case is 83 × 75 × 24 mm. The probe cables, which leave the far side, are not drawn.
 
 > [!IMPORTANT]
 > This is a first prototype. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
@@ -72,7 +72,7 @@ About **₹2,500** for one monitor with two probes, before delivery. Prices were
 ## Printing
 
 > [!TIP]
-> Measure the spring contacts, the charger board and the battery cell before you print. Their sellers do not state every size. If yours differ, change `contact_l` and `contact_w` in [`case.part.txt`](hardware/source/case.part.txt) and `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt). The pack holds a cell of up to 50 × 34 × 10 mm with little room to spare, so do not press a thicker one in.
+> Measure the spring contacts, the charger board and the battery cell before you print. Their sellers do not state every size. If yours differ, change `contact_l` and `contact_w` in [`case.part.txt`](hardware/source/case.part.txt) and `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt). The pack is made for a cell of 50 × 34 × 10 mm and leaves about 2 mm above it, because these cells vary and swell a little with age. Do not press in a larger one.
 
 Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the files already lie the right way up. PLA is not a good choice, because the charger gets warm and the latch bends often.
 
