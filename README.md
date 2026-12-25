@@ -33,6 +33,14 @@ flowchart LR
   G --> S
 ```
 
+## How it fits together
+
+![Cutaway of the monitor on top of a fridge, with its probe on a shelf inside](docs/images/cutaway.png)
+
+![Exploded view of the monitor with every printed part and board named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the magnetic contacts, screws and most wires are not drawn. The case can also go on the fridge's side.
+
 ## When it warns
 
 | What | First setting | Beeps |
@@ -130,7 +138,7 @@ First load the firmware and try everything on the table.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 7. Put the pack's two tabs into the slots, and press the other end down until it clicks. The monitor beeps once.
 8. Slide the probes into their stands and put them on a middle shelf, away from the walls and the fan. Cable ties hold a stand on a wire shelf.
-9. Stick the case to the outside of the fridge with strong mounting tape, away from hot parts. The door contact goes on the cabinet and its magnet on the door, less than 15 mm apart when closed.
+9. Stick the case to the top or the side of the fridge with strong mounting tape, away from hot parts. The door contact goes on the cabinet and its magnet on the door, less than 15 mm apart when closed.
 
 ## Setting it up
 

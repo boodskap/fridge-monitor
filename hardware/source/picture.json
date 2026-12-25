@@ -1,0 +1,413 @@
+{
+ "note": "Built from hardware/source with the probe stands moved: shelf_1 at [-15 mm, 30 mm, -96 mm] and shelf_2 at [30 mm, 30 mm, -96 mm], both with x: [0, 1, 0]",
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "buzzer": "black",
+  "stand_*": "teal",
+  "probe_*": "steel"
+ },
+ "cutaway": {
+  "hide": [
+   "stand_2",
+   "probe_2"
+  ],
+  "cut": [
+   "case",
+   "lid",
+   "pack",
+   "cover",
+   "roof",
+   "foam",
+   "roof_front",
+   "liner",
+   "seal",
+   "shelf",
+   "door_*"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": -15,
+   "remove": "-"
+  },
+  "view": [
+   -1,
+   0.12,
+   0.3
+  ],
+  "scene": [
+   {
+    "name": "roof",
+    "box": [
+     120,
+     150,
+     3
+    ],
+    "at": [
+     0.0,
+     25.0,
+     -1.5
+    ],
+    "look": "fridge",
+    "round": 0.5
+   },
+   {
+    "name": "foam",
+    "box": [
+     120,
+     147,
+     30
+    ],
+    "at": [
+     0.0,
+     23.5,
+     -18.0
+    ],
+    "look": "cream",
+    "round": 0
+   },
+   {
+    "name": "roof_front",
+    "box": [
+     120,
+     3,
+     30
+    ],
+    "at": [
+     0.0,
+     98.5,
+     -18.0
+    ],
+    "look": "fridge",
+    "round": 0
+   },
+   {
+    "name": "liner",
+    "box": [
+     120,
+     150,
+     3
+    ],
+    "at": [
+     0.0,
+     25.0,
+     -34.5
+    ],
+    "look": "fridge",
+    "round": 0.5
+   },
+   {
+    "name": "seal",
+    "box": [
+     120,
+     7,
+     14
+    ],
+    "at": [
+     0.0,
+     103.5,
+     -21.0
+    ],
+    "look": "rubber",
+    "round": 1
+   },
+   {
+    "name": "shelf",
+    "box": [
+     120,
+     142,
+     4
+    ],
+    "at": [
+     0.0,
+     21.0,
+     -98.0
+    ],
+    "look": "#a9cbd6",
+    "round": 0.5
+   },
+   {
+    "name": "cable_1",
+    "cylinder": [
+     2,
+     33
+    ],
+    "axis": "y",
+    "at": [
+     -15,
+     87.5,
+     9
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_2",
+    "cylinder": [
+     2,
+     96
+    ],
+    "axis": "z",
+    "at": [
+     -15,
+     103.5,
+     -37
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cable_3",
+    "cylinder": [
+     2,
+     49
+    ],
+    "axis": "y",
+    "at": [
+     -15,
+     80,
+     -83
+    ],
+    "look": "black"
+   },
+   {
+    "name": "contact",
+    "box": [
+     29,
+     12,
+     8
+    ],
+    "at": [
+     11.5,
+     90.0,
+     4.0
+    ],
+    "look": "grey",
+    "round": 1
+   },
+   {
+    "name": "magnet",
+    "box": [
+     29,
+     12,
+     8
+    ],
+    "at": [
+     11.5,
+     115.0,
+     4.0
+    ],
+    "look": "grey",
+    "round": 1
+   },
+   {
+    "name": "contact_wire",
+    "cylinder": [
+     1.5,
+     14
+    ],
+    "axis": "y",
+    "at": [
+     -5,
+     79,
+     9
+    ],
+    "look": "black"
+   },
+   {
+    "name": "door_skin",
+    "box": [
+     120,
+     3,
+     120
+    ],
+    "at": [
+     0.0,
+     134.5,
+     -60.0
+    ],
+    "look": "fridge",
+    "round": 0.5
+   },
+   {
+    "name": "door_liner",
+    "box": [
+     120,
+     3,
+     120
+    ],
+    "at": [
+     0.0,
+     108.5,
+     -60.0
+    ],
+    "look": "fridge",
+    "round": 0.5
+   },
+   {
+    "name": "door_top",
+    "box": [
+     120,
+     23,
+     3
+    ],
+    "at": [
+     0.0,
+     121.5,
+     -1.5
+    ],
+    "look": "fridge",
+    "round": 0
+   },
+   {
+    "name": "door_foam",
+    "box": [
+     120,
+     23,
+     117
+    ],
+    "at": [
+     0.0,
+     121.5,
+     -61.5
+    ],
+    "look": "cream",
+    "round": 0
+   }
+  ],
+  "labels": {
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the readings"
+   ],
+   "buzzer": [
+    "Buzzer",
+    "beeps by itself"
+   ],
+   "cell": [
+    "LiPo battery",
+    "inside the pack"
+   ],
+   "charger": [
+    "USB-C charger",
+    "inside the pack"
+   ],
+   "contact": [
+    "Door contact",
+    "optional"
+   ],
+   "seal": [
+    "Door seal",
+    "closes round the cable"
+   ],
+   "probe_1": [
+    "Temperature probe",
+    "measures the air"
+   ],
+   "stand_1": [
+    "Probe stand",
+    "printed"
+   ],
+   "roof": [
+    "Fridge",
+    "shown shortened"
+   ],
+   "shelf": [
+    "Shelf",
+    "away from wall and fan"
+   ],
+   "lid": [
+    "Printed case",
+    "outside the fridge",
+    "l"
+   ],
+   "pack": [
+    "Battery pack",
+    "snaps out to charge"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   [
+    "pack",
+    "lid"
+   ],
+   [
+    "charger",
+    "cell",
+    "radio",
+    "buzzer"
+   ],
+   "cover",
+   "case",
+   [
+    "probe_*",
+    "stand_*"
+   ]
+  ],
+  "labels": {
+   "pack": [
+    "Battery pack",
+    "printed, snaps out"
+   ],
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh",
+    "r"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "buzzer": [
+    "Buzzer board",
+    "3.3 to 5 V, active"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ],
+   "probe_2": [
+    "Temperature probes",
+    "DS18B20, one or two"
+   ],
+   "stand_1": [
+    "Probe stands",
+    "printed"
+   ]
+  },
+  "shift": {
+   "radio": [
+    0,
+    22,
+    0
+   ],
+   "buzzer": [
+    0,
+    22,
+    0
+   ],
+   "charger": [
+    -4,
+    0,
+    0
+   ]
+  }
+ }
+}
