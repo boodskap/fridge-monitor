@@ -6,7 +6,7 @@ A battery monitor for a home fridge and freezer that you can print and build you
 |---|---|
 | ![The monitor closed, next to two probe stands](docs/images/closed.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 83 × 75 × 24 mm. The probe cables, which leave the far side, are not drawn.
+The case is 84 × 75 × 24 mm. The probe cables, which leave the far side, are not drawn.
 
 > [!IMPORTANT]
 > This is a first prototype. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
@@ -141,7 +141,7 @@ First load the firmware and try everything on the table.
 2. Bring the cables in through the three holes. Put a cable tie round each one just inside the wall, so that it cannot be pulled out.
 3. Stick in the buzzer board with foam tape, facing up toward the slots in the lid.
 4. Cut the D0 pin and check it as described under [Wiring](#wiring). Solder everything as in the wiring diagram, insulate every joint, and stick in the radio. Keep the antenna flat along a side wall, away from the fridge's steel. Screw on the lid.
-5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
+5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself. Hold the cell with one strip of thin foam tape, so that it has room to swell a little.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 7. Put the pack's two tabs into the slots, and press the other end down until it clicks. The monitor beeps once.
 8. Slide the probes into their stands and put them on a middle shelf, away from the walls and the fan. Cable ties hold a stand on a wire shelf.
@@ -217,7 +217,7 @@ The monitor does not watch anything while the pack is out. A second pack avoids 
 - **A restart forgets.** After the battery pack was out, a freezer that has already warmed up is not recognised. The monitor then warns after four hours without cold.
 - **Accuracy.** The DS18B20's maker states ±0.5 °C from −10 to 85 °C, and less accuracy below that. Many probes sold cheaply hold copies of the chip. Check yours in a glass of melting ice, which should read about 0 °C.
 - **The door seal.** Lead the cable through at the hinge side and check that the seal closes round it. A gap lets in damp air and makes frost.
-- **Battery.** Do not use a swollen, dented or unprotected cell, and keep the pack out of the fridge and the freezer.
+- **Battery.** Do not use a swollen, dented or unprotected cell, stop using a pack whose cover no longer sits flat, and keep the pack out of the fridge and the freezer.
 - **Food.** The printed stand is not certified for contact with food.
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules. Selling these units would need equipment type approval.
