@@ -18,7 +18,7 @@ The case is 83 × 75 × 24 mm. The probe cables, which leave the far side, are n
 - **Watches a fridge, a freezer or both,** with one or two steel probes. It works out by itself which probe is in the freezer.
 - **Warns about an open door** after three minutes, with an optional magnetic contact.
 - **Runs for a long time on one charge.** The battery pack snaps out and charges from any USB-C charger. [More below](#battery).
-- **Uses the home receiver or LoRaWAN.** It reports to the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass the readings on to Boodskap, or to a LoRaWAN gateway. You can switch later without opening it.
+- **Uses the home receiver or LoRaWAN.** It reports to the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform. It can also report to a LoRaWAN gateway. You can switch later without opening it.
 
 Only the thin probes go inside the cabinet. The battery and the radio stay outside, because cold weakens a lithium battery and a steel cabinet blocks radio.
 
