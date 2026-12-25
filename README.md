@@ -108,6 +108,13 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 | Door contact, one wire | D7 through 1 kΩ |
 | Door contact, other wire | GND |
 
+> [!IMPORTANT]
+> **Cut the XIAO's D0 pin before you join the two boards.** By Seeed's board files, the radio board has a button from D0 to GND and a 10 kΩ resistor from D0 to 3V3. Pressing that button would cut off the temperature reading.
+>
+> 1. D0 is the first pin on the left with the USB socket at the top. Cut it flush with its black strip, so that it can't enter the radio board. If the strip isn't soldered yet, pull that one pin out of it instead.
+> 2. Join the boards. With no battery, no USB and nothing else on D0, measure between D0 and 3V3 on the XIAO. If the meter shows about 10 kΩ, the pin still touches.
+> 3. Only then solder the D0 wire to the XIAO itself.
+
 The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them. The door contact has to be closed while its magnet is near. Sellers call this type normally closed (NC) or normally open (NO), so check yours with a meter.
 
 ## Loading the firmware
@@ -133,7 +140,7 @@ First load the firmware and try everything on the table.
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Bring the cables in through the three holes. Put a cable tie round each one just inside the wall, so that it cannot be pulled out.
 3. Stick in the buzzer board with foam tape, facing up toward the slots in the lid.
-4. Solder everything as in the wiring diagram, insulate every joint, and stick in the radio. Keep the antenna flat along a side wall, away from the fridge's steel. Screw on the lid.
+4. Cut the D0 pin and check it as described under [Wiring](#wiring). Solder everything as in the wiring diagram, insulate every joint, and stick in the radio. Keep the antenna flat along a side wall, away from the fridge's steel. Screw on the lid.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 7. Put the pack's two tabs into the slots, and press the other end down until it clicks. The monitor beeps once.
